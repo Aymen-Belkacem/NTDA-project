@@ -352,7 +352,7 @@ In this section, we synthesize the empirical findings of the 9 primary studies p
     [Chen and Yang @chen_real-time_2026], [Taobao (private)], [Transaction classification], [P\@20%R (%)], [C2GAT framework 86.2], [MLP + engineered features 68.5],
     [Chen and Yang @chen_real-time_2026], [Offline merchants (private)], [Transaction classification], [P\@20%R (%)], [C2GAT framework 56.5], [MLP + engineered features 47.2],
     [Dintakurthy @dintakurthy_multisource_2026], [BankSim (10K-row extract)], [Transaction classification], [PR-AUC], [GraphSAGE + XGBoost fusion 0.450 (GraphSAGE alone 0.075)], [XGBoost (tree) 0.425],
-    [Sumsuzzaman et al. @sumsuzzaman_graph_2026], [IBM AML HI-Small], [Edge classification], [AUPRC], [Edge GraphSAGE 0.166], [MLP 0.210],
+    [Sumsuzzaman et al. @sumsuzzaman_graph_2026], [IBM AML HI-Small], [Edge classification], [AUPRC], [Edge GraphSAGE 0.166], [MLP 0.210; XGBoost (tree) 0.172],
   )
   },
 ) <tab:results>
@@ -366,7 +366,32 @@ At the local motif level, LAS-GNN extends ego-ID message passing to temporal mot
 
 == Comparison with Tabular Models
 
-Four studies explicitly benchmarked GNNs against gradient-boosted decision tree models (such as LightGBM, XGBoost, and Histogram-based Gradient Boosting, Graph HGB) trained on identical features under chronological train-test splits @silva_efficient_2026 @yue_adaptive_2026 @dintakurthy_multisource_2026 @sumsuzzaman_graph_2026. As shown in @tab:results, standalone GNNs did not consistently surpass these tree baselines: on AMLSim 100K, LightGBM achieved 0.967 AP versus 0.783 for GraphSAGE @silva_efficient_2026; on Elliptic, Graph HGB matched ATGNN-SP (0.271 vs. 0.265 F1) @yue_adaptive_2026; and on BankSim, standalone GraphSAGE scored 0.075 PR-AUC compared to 0.425 for XGBoost, only outperforming the tree baseline (0.450 PR-AUC) when fused in a hybrid architecture @dintakurthy_multisource_2026. While two studies report substantial GNN gains, they either compared against baselines receiving less relational context @nguyen_real-time_2025 or omitted tree-based baselines altogether @chen_real-time_2026.
+@tab:protocols lists, for each study, the data split, the tabular baselines, whether these baselines receive the same input features as the GNN, and the number of random seeds. Four studies compare a GNN with gradient-boosted decision trees (LightGBM, XGBoost, or Histogram-based Gradient Boosting, HGB) under a chronological split, with at least one tree model receiving the same information as the GNN @silva_efficient_2026 @yue_adaptive_2026 @dintakurthy_multisource_2026 @sumsuzzaman_graph_2026. In none of them does a standalone GNN obtain a clearly better score (@tab:results). On AMLSim 100K, LightGBM reaches 0.967 AP versus 0.783 for GraphSAGE @silva_efficient_2026. On Elliptic, Graph HGB and ATGNN-SP obtain the same AP (0.262), and the tree model has a slightly higher F1 (0.271 vs. 0.265), a difference smaller than the standard deviation of ATGNN-SP over three seeds (±0.009) @yue_adaptive_2026. On IBM AML HI-Small, XGBoost reaches 0.172 AUPRC versus 0.166 for the edge GraphSAGE, both behind an MLP (0.210) @sumsuzzaman_graph_2026. On BankSim, standalone GraphSAGE scores 0.075 PR-AUC against 0.425 for XGBoost @dintakurthy_multisource_2026. In this last study, fusing GraphSAGE scores with a tree model raises PR-AUC to 0.450, but the test set contains only 16 frauds and the fused model detects 8 of them versus 7 for XGBoost alone, so the gain rests on a single additional detection.
+
+Two studies report large GNN gains, but under different conditions. On IEEE-CIS, HTGNN reaches 0.641 AP versus 0.361 for LightGBM @nguyen_real-time_2025. However, LightGBM receives only the per-transaction feature matrix, whereas HTGNN also receives time-varying features of the entities linked to each transaction, such as the number of fraudulent transactions recorded for each user. This label-derived history is not available to the tree model. Chen and Yang compare their framework only with an MLP on engineered features, without any tree-based baseline @chen_real-time_2026.
+
+#figure(
+  caption: [Evaluation protocol of the reviewed studies. "Same inputs" indicates whether a tabular baseline receives the same information as the GNN; "SD": standard deviation; "n.r.": not reported.],
+  placement: auto,
+  table(
+    columns: (auto, 1.2fr, 1fr, auto, 1fr),
+    align: left,
+    inset: 3pt,
+    stroke: 0.4pt + rgb("#ccd6df"),
+    table.header(
+      [*Study*], [*Split*], [*Tabular baseline*], [*Same\ inputs*], [*Seeds / variance*],
+    ),
+    [@bellei_shape_2024], [Random 80/10/10], [None], [—], [n.r.],
+    [@verlaan_-gnn_2025], [Separate synthetic graphs], [None], [—], [5 graphs; SD $<=$ 0.03],
+    [@bilgi_mega_2026], [Temporal (IBM AML); temporal 65/15/20 (ETH)], [None], [—], [$>=$ 5 seeds; mean ± SD],
+    [@silva_efficient_2026], [Out-of-time 60/20/20], [XGBoost, LightGBM, MLP], [Yes], [Several seeds; no SD],
+    [@nguyen_real-time_2025], [Daily sliding time windows], [LightGBM], [No], [Mean ± SD; runs n.r.],
+    [@yue_adaptive_2026], [Time steps 1–29 / 30–34 / 35–49], [LR, RF, HGB, Graph HGB], [Yes], [3 seeds; mean ± SD],
+    [@chen_real-time_2026], [Months 1–3 / 4–5 or 4–6], [None (MLP only)], [—], [n.r.],
+    [@dintakurthy_multisource_2026], [Chronological by simulation step], [LR, XGBoost], [Yes], [3 GraphSAGE seeds averaged; no SD],
+    [@sumsuzzaman_graph_2026], [Temporal 70/15/15], [LR, RF, XGBoost, MLP], [Yes], [3 seeds; mean only],
+  ),
+) <tab:protocols>
 
 
 = Discussion
@@ -377,7 +402,7 @@ Among the 9 studies, no two share the exact same dataset, task, and evaluation m
 
 The clearest methodological progress concerns temporal modeling: whereas half of pre-2023 studies relied on static graphs @motie_financial_2024, recent architectures incorporate transaction ordering @verlaan_-gnn_2025, encode continuous timestamps into attention or recurrent layers @chen_real-time_2026 @nguyen_real-time_2025, or perform online updates @yue_adaptive_2026 alongside strict chronological splits.
 
-Finally, while earlier surveys suggested that GNNs broadly outperform traditional machine learning @cheng_graph_2025, our synthesis shows that under fair chronological splits, standalone GNNs rarely beat well-tuned gradient-boosted trees @silva_efficient_2026 @yue_adaptive_2026 @dintakurthy_multisource_2026. Graphs add the greatest value either when fraud is inherently defined by multi-hop topology or when graph embeddings are fused with tabular models.
+Finally, while earlier surveys suggested that GNNs broadly outperform traditional machine learning @cheng_graph_2025, our synthesis shows that under fair chronological splits, standalone GNNs rarely beat well-tuned gradient-boosted trees @silva_efficient_2026 @yue_adaptive_2026 @dintakurthy_multisource_2026 @sumsuzzaman_graph_2026. Graphs appear most useful when fraud is inherently defined by multi-hop topology. Fusing graph scores with tabular models is a promising direction, but the only study in our corpus that tests it reports a gain of one additional detected fraud on a 16-fraud test set @dintakurthy_multisource_2026, so its benefit remains to be confirmed on larger benchmarks.
 
 
 == Open Challenges and Future Directions <sec:challenges>
@@ -389,7 +414,7 @@ Additionally, unsupervised or label-free collective detection remains virtually 
 
 = Conclusion
 
-This review addressed three research questions on GNN architectures for financial fraud detection. First (RQ1), we extended an existing GNN taxonomy with recent subgraph-aware and temporal attention models and reviewed 11 benchmark datasets, highlighting the absence of public real-world banking graphs with group-level labels. Second (RQ2), our synthesis of 9 recent studies reveals a lack of standardized evaluation protocols across papers and shows that well-tuned gradient-boosted trees remain highly competitive with standalone GNNs under chronological splits, making hybrid graph–tabular fusion and structural subgraph tasks the most impactful use cases. Third (RQ3), while temporal modeling and imbalance-aware evaluation have advanced significantly, real-world group-level detection and unsupervised collective methods remain open frontiers requiring standardized benchmarks.
+This review addressed three research questions on GNN architectures for financial fraud detection. First (RQ1), we extended an existing GNN taxonomy with recent subgraph-aware and temporal attention models and reviewed 11 benchmark datasets, highlighting the absence of public real-world banking graphs with group-level labels. Second (RQ2), our synthesis of 9 recent studies reveals a lack of standardized evaluation protocols across papers and shows that well-tuned gradient-boosted trees remain highly competitive with standalone GNNs under chronological splits. Structural subgraph tasks are where graphs add the clearest value, while hybrid graph–tabular fusion is a promising direction that still lacks large-scale evidence. Third (RQ3), while temporal modeling and imbalance-aware evaluation have advanced significantly, real-world group-level detection and unsupervised collective methods remain open frontiers requiring standardized benchmarks.
 
 
 #pagebreak()
