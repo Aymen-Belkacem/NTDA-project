@@ -265,7 +265,7 @@ All three reviews converge on a major blind spot: collective fraud detection (gr
 
 = Methodology <sec:method>
 
-To capture advances made since the cut-off dates of existing reviews @motie_financial_2024 @cheng_graph_2025 @deprez_advances_2025, we conducted a targeted literature search focusing on primary studies published from 2024 onward. Using the AI-assisted academic search tools detailed in the Appendix (@tab:ai_use), we queried combinations of `"graph neural network"` with `"fraud"`, `"money laundering"`, and `"structuring"`.
+To capture advances made since the cut-off dates of existing reviews @motie_financial_2024 @cheng_graph_2025 @deprez_advances_2025, we conducted a targeted literature search focusing on primary studies published from 2024 onward. Using the AI-assisted academic search tools detailed in the Appendix (@tab:ai_use), we queried combinations of `"graph neural network"` with `"fraud"`, `"money laundering"`, and `"structuring"`. The search relied only on these AI-assisted tools; no bibliographic database (e.g., Scopus or Google Scholar) was queried directly. The last search was run on October 26. It returned about 34 candidate papers, 24 of which were assessed against the inclusion criteria below.
 
 We applied four explicit inclusion criteria. A study was retained if it:
 1. proposes or evaluates a GNN architecture;
@@ -275,7 +275,7 @@ We applied four explicit inclusion criteria. A study was retained if it:
 
 This screening yielded 9 primary studies published between 2024 and 2026; one additional candidate paper was excluded because its datasets were unnamed and its baselines could not be reproduced.
 
-This review has methodological limitations. Because it is a targeted narrative synthesis rather than an exhaustive systematic review, our corpus of 9 recent papers may not cover every concurrent preprint. Primary papers were analyzed through their abstracts, methodology sections, figures, and result tables, and all AI-assisted summaries and extracted metrics were manually verified by the authors against the original publications.
+This review has methodological limitations. Because it is a targeted narrative synthesis rather than an exhaustive systematic review, our corpus of 9 recent papers may not cover every concurrent preprint. Primary papers were analyzed through their abstracts, methodology sections, figures, and result tables, and the evaluation sections of all 9 studies (data split, baselines, input features, and number of runs) were re-read in full for the comparison with tabular models (@sec:tabular). All AI-assisted summaries and extracted metrics were manually verified by the authors against the original publications. Because AI search tools are not deterministic, the same queries may not return the same candidates, which limits the reproducibility of the search. Finally, studies were not formally quality-assessed; @tab:protocols reports the publication venue of each study.
 
 
 = Datasets <sec:datasets>
@@ -364,32 +364,32 @@ One notable advance since earlier reviews is a stronger focus on subgraph struct
 At the local motif level, LAS-GNN extends ego-ID message passing to temporal motifs, accurately identifying key accounts in synthetic cycles and scatter-gather schemes @verlaan_-gnn_2025. Similarly, MEGA-PNA preserves repeated transfers between account pairs, improving minority-class F1 scores across IBM AML variants @bilgi_mega_2026. Nevertheless, on bank-transfer graphs, these models still output individual node or edge scores; complete laundering rings must be reconstructed post hoc, where cluster purity degrades rapidly as graph size increases @silva_efficient_2026.
 
 
-== Comparison with Tabular Models
+== Comparison with Tabular Models <sec:tabular>
 
 @tab:protocols lists, for each study, the data split, the tabular baselines, whether these baselines receive the same input features as the GNN, and the number of random seeds. Four studies compare a GNN with gradient-boosted decision trees (LightGBM, XGBoost, or Histogram-based Gradient Boosting, HGB) under a chronological split, with at least one tree model receiving the same information as the GNN @silva_efficient_2026 @yue_adaptive_2026 @dintakurthy_multisource_2026 @sumsuzzaman_graph_2026. In none of them does a standalone GNN obtain a clearly better score (@tab:results). On AMLSim 100K, LightGBM reaches 0.967 AP versus 0.783 for GraphSAGE @silva_efficient_2026. On Elliptic, Graph HGB and ATGNN-SP obtain the same AP (0.262), and the tree model has a slightly higher F1 (0.271 vs. 0.265), a difference smaller than the standard deviation of ATGNN-SP over three seeds (±0.009) @yue_adaptive_2026. On IBM AML HI-Small, XGBoost reaches 0.172 AUPRC versus 0.166 for the edge GraphSAGE, both behind an MLP (0.210) @sumsuzzaman_graph_2026. On BankSim, standalone GraphSAGE scores 0.075 PR-AUC against 0.425 for XGBoost @dintakurthy_multisource_2026. In this last study, fusing GraphSAGE scores with a tree model raises PR-AUC to 0.450, but the test set contains only 16 frauds and the fused model detects 8 of them versus 7 for XGBoost alone, so the gain rests on a single additional detection.
 
 Two studies report large GNN gains, but under different conditions. On IEEE-CIS, HTGNN reaches 0.641 AP versus 0.361 for LightGBM @nguyen_real-time_2025. However, LightGBM receives only the per-transaction feature matrix, whereas HTGNN also receives time-varying features of the entities linked to each transaction, such as the number of fraudulent transactions recorded for each user. This label-derived history is not available to the tree model. Chen and Yang compare their framework only with an MLP on engineered features, without any tree-based baseline @chen_real-time_2026.
 
 #figure(
-  caption: [Evaluation protocol of the reviewed studies. "Same inputs" indicates whether a tabular baseline receives the same information as the GNN; "SD": standard deviation; "n.r.": not reported.],
+  caption: [Publication venue and evaluation protocol of the reviewed studies. Venue: W = workshop, C = peer-reviewed conference, J = journal; "Same inputs" indicates whether a tabular baseline receives the same information as the GNN; "SD": standard deviation; "n.r.": not reported.],
   placement: auto,
   table(
-    columns: (auto, 1.2fr, 1fr, auto, 1fr),
+    columns: (auto, auto, 1.2fr, 1fr, auto, 1fr),
     align: left,
     inset: 3pt,
     stroke: 0.4pt + rgb("#ccd6df"),
     table.header(
-      [*Study*], [*Split*], [*Tabular baseline*], [*Same\ inputs*], [*Seeds / variance*],
+      [*Study*], [*Venue*], [*Split*], [*Tabular baseline*], [*Same\ inputs*], [*Seeds / variance*],
     ),
-    [@bellei_shape_2024], [Random 80/10/10], [None], [—], [n.r.],
-    [@verlaan_-gnn_2025], [Separate synthetic graphs], [None], [—], [5 graphs; SD $<=$ 0.03],
-    [@bilgi_mega_2026], [Temporal (IBM AML); temporal 65/15/20 (ETH)], [None], [—], [$>=$ 5 seeds; mean ± SD],
-    [@silva_efficient_2026], [Out-of-time 60/20/20], [XGBoost, LightGBM, MLP], [Yes], [Several seeds; no SD],
-    [@nguyen_real-time_2025], [Daily sliding time windows], [LightGBM], [No], [Mean ± SD; runs n.r.],
-    [@yue_adaptive_2026], [Time steps 1–29 / 30–34 / 35–49], [LR, RF, HGB, Graph HGB], [Yes], [3 seeds; mean ± SD],
-    [@chen_real-time_2026], [Months 1–3 / 4–5 or 4–6], [None (MLP only)], [—], [n.r.],
-    [@dintakurthy_multisource_2026], [Chronological by simulation step], [LR, XGBoost], [Yes], [3 GraphSAGE seeds averaged; no SD],
-    [@sumsuzzaman_graph_2026], [Temporal 70/15/15], [LR, RF, XGBoost, MLP], [Yes], [3 seeds; mean only],
+    [@bellei_shape_2024], [W], [Random 80/10/10], [None], [—], [n.r.],
+    [@verlaan_-gnn_2025], [C], [Separate synthetic graphs], [None], [—], [5 graphs; SD $<=$ 0.03],
+    [@bilgi_mega_2026], [J], [Temporal (IBM AML); temporal 65/15/20 (ETH)], [None], [—], [$>=$ 5 seeds; mean ± SD],
+    [@silva_efficient_2026], [C], [Out-of-time 60/20/20], [XGBoost, LightGBM, MLP], [Yes], [Several seeds; no SD],
+    [@nguyen_real-time_2025], [C], [Daily sliding time windows], [LightGBM], [No], [Mean ± SD; runs n.r.],
+    [@yue_adaptive_2026], [C], [Time steps 1–29 / 30–34 / 35–49], [LR, RF, HGB, Graph HGB], [Yes], [3 seeds; mean ± SD],
+    [@chen_real-time_2026], [J], [Months 1–3 / 4–5 or 4–6], [None (MLP only)], [—], [n.r.],
+    [@dintakurthy_multisource_2026], [J], [Chronological by simulation step], [LR, XGBoost], [Yes], [3 GraphSAGE seeds averaged; no SD],
+    [@sumsuzzaman_graph_2026], [J], [Temporal 70/15/15], [LR, RF, XGBoost, MLP], [Yes], [3 seeds; mean only],
   ),
 ) <tab:protocols>
 
