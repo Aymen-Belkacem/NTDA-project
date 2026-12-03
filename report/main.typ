@@ -140,7 +140,7 @@ Motie and Raahemi @motie_financial_2024 organize GNN models for financial fraud 
   image("figures/taxonomy_gnn.jpg", width: 100%),
   placement: top,
   scope: "parent",
-  caption: [Taxonomy of GNN models for financial fraud detection. Adapted from Motie and Raahemi @motie_financial_2024 and extended with the models of the studies in Section V.],
+  caption: [Taxonomy of GNN models for financial fraud detection. Adapted from Motie and Raahemi @motie_financial_2024, where the original references of the models are given, and extended with the models of the reviewed studies: ATGNN-SP @yue_adaptive_2026, GraphSAGE @silva_efficient_2026, Edge GraphSAGE @sumsuzzaman_graph_2026, GraphSAGE + XGBoost @dintakurthy_multisource_2026, LAS-GNN @verlaan_-gnn_2025, MEGA-PNA @bilgi_mega_2026, GLASS @bellei_shape_2024, C2GAT @chen_real-time_2026, and HTGNN @nguyen_real-time_2025. FraudGT @lin_fraudgt_2024, added after peer review, is not shown.],
 ) <fig:taxonomy>
 
 #figure(
@@ -168,7 +168,7 @@ Motie and Raahemi @motie_financial_2024 organize GNN models for financial fraud 
   caption: [Comparison of three foundational GNN architectures.],
 ) <tab:gnn_backbones>
 
-We extend this taxonomy with the recent models reviewed in Section V. Within the convolutional family, ATGNN-SP uses a simplified two-hop graph convolution @yue_adaptive_2026, while three studies build on GraphSAGE @silva_efficient_2026 @sumsuzzaman_graph_2026 @dintakurthy_multisource_2026. Furthermore, LAS-GNN @verlaan_-gnn_2025, MEGA-PNA @bilgi_mega_2026, and GLASS @bellei_shape_2024 form an enhanced *subgraph-aware message-passing* branch incorporating ego-IDs, multi-edge Principal Neighbourhood Aggregation (PNA), and subgraph membership labeling. Finally, C2GAT @chen_real-time_2026 and HTGNN @nguyen_real-time_2025 extend the attention family with temporal and transformer-style cross-entity attention. FraudGT @lin_fraudgt_2024 belongs to the transformer family: it applies graph attention to directed multigraphs, uses edge attributes both to gate messages and to bias attention scores, and reuses the multigraph enhancements of Multi-GNN (reverse message passing, port numbering, and ego-IDs).
+We extend this taxonomy with the recent models reviewed in Section V. Within the convolutional family, ATGNN-SP uses a simplified two-hop graph convolution @yue_adaptive_2026, while three studies build on GraphSAGE @silva_efficient_2026 @sumsuzzaman_graph_2026 @dintakurthy_multisource_2026. Also within the convolutional family, LAS-GNN @verlaan_-gnn_2025, MEGA-PNA @bilgi_mega_2026, and GLASS @bellei_shape_2024 are grouped in @fig:taxonomy as other message-passing GNNs: they aggregate neighbors without learned attention weights, and add ego-IDs, multi-edge Principal Neighbourhood Aggregation (PNA), or subgraph membership labels to capture subgraph structures. Finally, C2GAT @chen_real-time_2026 and HTGNN @nguyen_real-time_2025 extend the attention family with temporal and transformer-style cross-entity attention. FraudGT @lin_fraudgt_2024 belongs to the transformer family: it applies graph attention to directed multigraphs, uses edge attributes both to gate messages and to bias attention scores, and reuses the multigraph enhancements of Multi-GNN (reverse message passing, port numbering, and ego-IDs).
 
 
 == Training Paradigms and Label Availability
@@ -326,7 +326,7 @@ Two general observations emerge: (1) no public dataset combines real bank transf
 In this section, we synthesize the empirical findings of the 10 primary studies published between 2024 and 2026. @tab:results summarizes the experimental settings, evaluation metrics, and quantitative performance reported by each study alongside its strongest competing baseline (including gradient-boosted decision tree models such as LightGBM, XGBoost, and Graph HGB). Because datasets, prediction tasks, and metrics vary across studies, performance values should be interpreted within each experimental benchmark rather than compared directly across rows.
 
 #figure(
-  caption: [Empirical performance reported by recent studies (2024–2026). Values cannot be compared across rows because datasets, tasks, and metrics differ. "Best baseline" denotes the strongest competing model reported by each study (including gradient-boosted decision trees such as LightGBM, XGBoost, and Graph HGB); "private" denotes non-public industrial data.],
+  caption: [Empirical performance reported by recent studies (2024–2026). Values cannot be compared across rows because datasets, tasks, and metrics differ. "Best baseline" denotes the strongest competing model reported by each study (including gradient-boosted decision trees such as LightGBM, XGBoost, and Graph HGB); "private" denotes non-public industrial data; GS / SG / C3: gather-scatter, scatter-gather, and directed 3-cycle motifs; P\@20%R: precision at 20% recall.],
   placement: top,
   scope: "parent",
   {
