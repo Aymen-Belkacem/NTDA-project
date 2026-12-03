@@ -23,3 +23,15 @@ Réponse : Nous avons corrigé les trois formulations.
 - Résumé de chaque revue : un autre reviewer avait fait la même remarque, et la sous-section consacrée aux revues existantes a été réécrite en conséquence. Elle définit maintenant six thèmes d'analyse et présente, dans un tableau comparatif, ce que dit chacune des trois revues (Motie et Raahemi, Cheng et al., Deprez et al.) sur chaque thème.
 - Variantes IBM AML : le texte liste désormais les variantes testées. MEGA-PNA a été évalué sur les six variantes d'IBM AML (Small, Medium et Large, chacune avec un taux illicite élevé (HI) et faible (LI)). Il obtient le meilleur F1 de la classe minoritaire sur cinq d'entre elles. L'exception est Small-HI, où Multi-FraudGT fait légèrement mieux.
 - Phrase sur l'« edge-level proxy » : la phrase a été réécrite et ne parle plus que de Deprez et al., qui évaluent les typologies d'IBM AML en classant chaque transaction individuellement. Nous ajoutons que la classification au niveau des sous-graphes commence à apparaître dans la littérature récente, notamment avec GLASS sur Elliptic2, et nous renvoyons à la section des résultats qui en discute. La contradiction relevée par le reviewer disparaît ainsi.
+
+Critique 4 (L4), titre, sections II et V.A: définir le structuring et dire quels datasets ou patterns le représentent (par exemple fan-in dans IBM AML), ou l'enlever du titre. Développer aussi la réponse à la RQ3.
+
+Réponse :
+- Structuring : nous avons retenu la deuxième option proposée. Le titre a été changé, en réponse à la même remarque d'un autre reviewer, et ne contient plus le terme « structuring ». Le terme n'apparaît plus que parmi les mots-clés de la recherche bibliographique.
+- RQ3 : nous avons réécrit la sous-section consacrée aux défis ouverts pour qu'elle réponde explicitement à la RQ3. Elle présente maintenant quatre limites des GNN actuels, chacune associée à une piste et appuyée par des résultats des études du corpus :
+  1. les groupes ne sont pas une cible d'apprentissage : les rings sont reconstruits après coup, et la pureté des cas chute rapidement ; piste : l'apprentissage au niveau des sous-graphes ;
+  2. les labels sont synthétiques, heuristiques ou tardifs, et les 9 études sont supervisées ; piste : la détection collective auto-supervisée ;
+  3. il n'existe aucun benchmark bancaire réel ; pistes : des simulateurs réalistes, l'apprentissage fédéré et un protocole d'évaluation commun ;
+  4. le graphe seul apporte peu face à des modèles tabulaires forts, et la dérive des données reste un problème ouvert ; piste : des modèles hybrides graphe–tabulaire.
+
+  La conclusion a été mise à jour en conséquence.
