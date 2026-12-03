@@ -74,7 +74,8 @@ Fond
 - Critique 2 (L1), section II: donner les bases consultées, la date de la dernière recherche et le nombre d'articles à chaque étape. Indiquer pour chaque étude si le texte complet a été lu, et ajouter au tableau VIII une colonne preprint / peer-reviewed. 
 - Critique 3 (L3), sections II.C et IV.A: résumer séparément ce que dit chaque revue. Lister les variantes IBM AML testées ou écrire "sur les variantes rapportées". Limiter la phrase sur l'"edgelevel proxy" à Deprez et al. et citer GLASS. 
 - Critique 4 (L4), titre, sections II et V.A: définir le structuring et dire quels datasets ou patterns le représentent (par exemple fan-in dans IBM AML), ou l'enlever du titre. Développer aussi la réponse à la RQ3. 
-- Critique 5 (L5), sections IV et V.A: discuter Blanuša et al. 2024, Lin et al. 2024 et Heijmans et al. 2026, ou expliquer leur exclusion. L'adversarial robustness et la calibration pourraient compléter les défis ouverts. Forme 
+- Critique 5 (L5), sections IV et V.A: discuter Blanuša et al. 2024, Lin et al. 2024 et Heijmans et al. 2026, ou expliquer leur exclusion. L'adversarial robustness et la calibration pourraient compléter les défis ouverts. 
+Forme 
 - Critique 6 (L6), sections II et III: citer les figures 1 et 2 et les tableaux II et III dans le texte, et donner les références des modèles de la figure 2. La figure 2 place "Other message-passing GNN" sous les modèles convolutionnels, alors que la section II.B parle d'une branche additionnelle. Il faudrait aligner les deux 
 - Critique 7 (L1), références et tableau VIII: citer les versions publiées de [28] (AAAI 2024) et [30] (The Journal of Finance and Data Science, 2025). Définir GS, SG, C3 et P@20%R.
 
