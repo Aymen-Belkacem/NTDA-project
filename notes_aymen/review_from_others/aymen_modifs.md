@@ -67,7 +67,7 @@ Response: We re-checked the evaluation sections of the cited studies and made th
 - [24] (Nguyen and Le): the reason why it is not counted with the other comparisons is now explicit. LightGBM receives only per-transaction features, whereas HTGNN also receives entity features, including each user's number of recorded frauds, a label-derived history that the tree model does not see. The inputs are therefore not equal, which the protocol table also shows.
 - [23] (Bilgi and Atasu, MEGA): when checking this study, we found that its appendix compares MEGA with LightGBM and XGBoost fed with graph-pattern features from the Graph Feature Preprocessor, a tree baseline we had missed. MEGA-PNA beats them on all six IBM AML variants, for example 74.01 vs. 63.23 minority F1 on Small-HI. FraudGT (Lin et al. 2024), added to our corpus following another reviewer's comment, shows the same result.
 - [28] (Egressy et al., Multi-GNN): we now discuss it as the precursor of these multigraph GNNs. It already reported closely matching or outperforming tree-based baselines on IBM AML.
-- Main claim: following these points, we reworded the claim throughout the paper (abstract, results, discussion, open challenges, and conclusion). Standard GNNs rarely beat well-tuned gradient-boosted trees under chronological splits. Multigraph GNNs clearly beat trees on IBM AML, but only on synthetic data whose labels are generated from the same patterns these models are designed to capture. In addition, on the Small and Medium variants the tree scores are taken from the GFP paper, which uses a different temporal split. Since a standard edge GraphSAGE does not beat XGBoost on the same benchmark, the gain seems to come from the multigraph adaptations rather than from message passing itself.
+- Main claim: following these points, we reworded the claim throughout the paper (abstract, results, discussion, open challenges, and conclusion). Standard GNNs rarely beat gradient-boosted trees under chronological splits. Multigraph GNNs clearly beat trees on IBM AML, but only on synthetic data whose labels are generated from the same patterns these models are designed to capture. In addition, on the Small and Medium variants the tree scores are taken from the GFP paper, which uses a different temporal split. Since a standard edge GraphSAGE does not beat XGBoost on the same benchmark, the gain seems to come from the multigraph adaptations rather than from message passing itself.
 
 C2. Study quality (IV). Give the venue, data size and tuning of each study before drawing conclusions.
 
@@ -82,3 +82,26 @@ Response: The Results section is now explicitly organized by group of studies, a
 - Structure-aware models (GLASS, LAS-GNN, MEGA-PNA, FraudGT): the existing subsection now also qualifies the evidence. The GLASS result comes from a workshop paper with a random split, a single reported run, and heuristic labels. LAS-GNN is tested only on synthetic graphs. MEGA-PNA and FraudGT report means over at least five seeds, but on IBM AML, whose labels follow the patterns these models encode.
 - Temporal and dynamic models (C2GAT, HTGNN, ATGNN-SP): a new short subsection presents their contributions (continuous-time attention, heterogeneous temporal graphs, drift-triggered updates) and the strength of their evidence. C2GAT is evaluated only on private data against an MLP, without a tree baseline or repeated runs. HTGNN's gain over LightGBM rests on unequal inputs. ATGNN-SP is the most carefully evaluated, but its drift updates bring only a 5% relative AP gain, and a tree model matches it.
 - Comparison with tabular baselines (Silva, Sumsuzzaman, Dintakurthy, and the multigraph models): this subsection already discussed the strength of the evidence (seeds, test set size, equal or unequal inputs, tuning). We only moved the sentences on C2GAT to the temporal subsection to avoid repetition.
+
+C4. RQ3 (V-A, VI). Give each future direction a short paragraph. Present "GNNs are most useful for structures" as an idea to test, not a result.
+
+Response:
+- Future directions: following a similar comment from another reviewer, the subsection on open challenges was rewritten to answer RQ3 explicitly. It now presents four limits of current GNNs, each in its own short paragraph that ends with the corresponding direction: subgraph-level learning, self-supervised collective detection, realistic simulators and federated benchmarks with a common evaluation protocol, and hybrid graph–tabular models.
+- "GNNs are most useful for structures": we now present this statement as a hypothesis to test on real data, not as a result, in the Discussion, the open challenges and the Conclusion. This is consistent with our answer to C1: the clear gains of multigraph GNNs over trees are shown only on synthetic IBM AML data, whose labels follow the patterns these models encode.
+
+C5. Title. Define structuring and cover it, or remove it from the title.
+
+Response: We chose the second option. Following the same comment from another reviewer, the title was changed to "GNN Architectures Applied to Financial Fraud Detection: A State-of-the-Art Review" and no longer contains the term "structuring". The term now appears only among the keywords of our literature search, in the Methodology.
+
+F1. Mark in Table VII which datasets the nine studies use.
+
+Response: The last column of the dataset table, now titled "Reviewed studies", lists only the studies of our corpus that use each dataset, with "—" when none of them does (T-Finance, DGraph, FinFraudBench). Other works previously listed in this column are still cited in the text. FraudGT, added to the corpus after another reviewer's comment, now appears for IBM AML, so the corpus counts ten studies. The caption adds that the private data of Chen and Yang and the synthetic graphs of Verlaan et al. are not public and are therefore not listed.
+
+F2. Complete the references that only have an arXiv link, if possible.
+
+Response: We searched for a published version of each reference cited only as an arXiv preprint, and replaced the preprint whenever one exists:
+- Lu et al. (BRIGHT): Proceedings of CIKM '22, pp. 3342–3351;
+- Liu et al. (graph pooling survey): Proceedings of IJCAI 2023, pp. 6712–6722;
+- Sha et al.: IEEE AINIT 2025, pp. 1332–1336;
+- Egressy et al. and Johannessen and Jullum (see Reviewer B, critique 7): AAAI 2024 and The Journal of Finance and Data Science, 2025.
+The remaining arXiv references (e.g., FinFraudBench, DynBERG, the position paper of Veličković, and Heijmans et al.) have no published version that we could find to date.
